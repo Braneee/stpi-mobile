@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/services/supabase_service.dart';
+import 'package:flutter/gestures.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -237,24 +238,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       : const Text('Masuk'),
                 ),
                 const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'Belum terdaftar sebagai kader? ',
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    GestureDetector(
-                      onTap: () => context.push('/register'),
-                      child: Text(
-                        'Daftar Sekarang',
+                Text.rich(
+                  TextSpan(
+                    text: 'Belum terdaftar sebagai kader? ',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                    children: [
+                      TextSpan(
+                        text: 'Daftar Sekarang',
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               color: AppColors.primary,
                               fontWeight: FontWeight.bold,
                             ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => context.push('/register'),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),

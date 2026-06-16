@@ -313,21 +313,48 @@ class _ScreeningResultScreenState extends ConsumerState<ScreeningResultScreen> {
             const SizedBox(height: 8),
             Text('Telepon: $tlp', style: const TextStyle(fontSize: 13, color: AppColors.textLight)),
             const Divider(height: 24, thickness: 1),
-            ElevatedButton(
-              onPressed: _openGoogleMaps,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: AppColors.primary,
-                side: const BorderSide(color: AppColors.primary),
-              ),
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.map_outlined),
-                  SizedBox(width: 8),
-                  Text('Petunjuk Arah (Maps)'),
-                ],
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      final cleanPhone = tlp.replaceAll(RegExp(r'[^\d+]'), '');
+                      final phoneUrl = Uri.parse('tel:$cleanPhone');
+                      try {
+                        if (await canLaunchUrl(phoneUrl)) {
+                          await launchUrl(phoneUrl);
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Tidak dapat memulai panggilan telepon')),
+                          );
+                        }
+                      } catch (_) {}
+                    },
+                    icon: const Icon(Icons.phone, size: 18),
+                    label: const Text('Hubungi', style: TextStyle(fontWeight: FontWeight.bold)),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.primary,
+                      side: const BorderSide(color: AppColors.primary),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: _openGoogleMaps,
+                    icon: const Icon(Icons.map_outlined, size: 18),
+                    label: const Text('Petunjuk Arah', style: TextStyle(fontWeight: FontWeight.bold)),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    ),
+                  ),
+                ),
+              ],
             )
           ],
         ),

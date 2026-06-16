@@ -247,7 +247,7 @@ class _ScreeningFormScreenState extends ConsumerState<ScreeningFormScreen> {
       body: Form(
         key: _formKey,
         child: Stepper(
-          type: StepperType.horizontal,
+          type: StepperType.vertical,
           currentStep: _currentStep,
           onStepContinue: () {
             if (_currentStep == 0) {
@@ -383,10 +383,11 @@ class _ScreeningFormScreenState extends ConsumerState<ScreeningFormScreen> {
                             _buildLabel('Jenis Kelamin'),
                             DropdownButtonFormField<String>(
                               value: _jenisKelamin,
-                              decoration: const InputDecoration(contentPadding: EdgeInsets.all(12)),
+                              isExpanded: true,
+                              decoration: const InputDecoration(contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 12)),
                               items: const [
-                                DropdownMenuItem(value: 'L', child: Text('Laki-laki')),
-                                DropdownMenuItem(value: 'P', child: Text('Perempuan')),
+                                DropdownMenuItem(value: 'L', child: Text('Laki-laki', overflow: TextOverflow.ellipsis)),
+                                DropdownMenuItem(value: 'P', child: Text('Perempuan', overflow: TextOverflow.ellipsis)),
                               ],
                               onChanged: (v) => setState(() => _jenisKelamin = v!),
                             ),

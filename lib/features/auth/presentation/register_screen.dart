@@ -158,7 +158,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       body: Form(
         key: _formKey,
         child: Stepper(
-          type: StepperType.horizontal,
+          type: StepperType.vertical,
           currentStep: _currentStep,
           onStepContinue: () {
             if (_currentStep < 2) {
@@ -351,14 +351,24 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   _buildLabel('Pendidikan Terakhir'),
                   DropdownButtonFormField<String>(
                     value: _pendidikan,
-                    decoration: const InputDecoration(),
+                    isExpanded: true,
+                    decoration: const InputDecoration(contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 12)),
                     items: const [
-                      DropdownMenuItem(value: 'SD', child: Text('SD')),
-                      DropdownMenuItem(value: 'SMP', child: Text('SMP')),
-                      DropdownMenuItem(value: 'SMA', child: Text('SMA/SMK')),
-                      DropdownMenuItem(value: 'D3', child: Text('D3 Diploma')),
-                      DropdownMenuItem(value: 'S1', child: Text('S1 Sarjana')),
+                      DropdownMenuItem(value: 'SD', child: Text('SD', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: 'SMP', child: Text('SMP', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: 'SMA', child: Text('SMA/SMK', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: 'D3', child: Text('D3 Diploma', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: 'S1', child: Text('S1 Sarjana', overflow: TextOverflow.ellipsis)),
                     ],
+                    selectedItemBuilder: (BuildContext context) {
+                      return const [
+                        Text('SD', overflow: TextOverflow.ellipsis),
+                        Text('SMP', overflow: TextOverflow.ellipsis),
+                        Text('SMA/SMK', overflow: TextOverflow.ellipsis),
+                        Text('D3 Diploma', overflow: TextOverflow.ellipsis),
+                        Text('S1 Sarjana', overflow: TextOverflow.ellipsis),
+                      ];
+                    },
                     onChanged: (v) => setState(() => _pendidikan = v!),
                   ),
                   const SizedBox(height: 16),
@@ -418,24 +428,40 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   _buildLabel('Pengalaman Pendampingan TBC'),
                   DropdownButtonFormField<String>(
                     value: _pengalamanTb,
-                    decoration: const InputDecoration(),
+                    isExpanded: true,
+                    decoration: const InputDecoration(contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 12)),
                     items: const [
-                      DropdownMenuItem(value: 'Tidak Ada', child: Text('Tidak Ada')),
-                      DropdownMenuItem(value: 'Pernah Mendampingi', child: Text('Pernah Mendampingi')),
-                      DropdownMenuItem(value: 'Penyintas TBC', child: Text('Saya adalah penyintas TBC')),
+                      DropdownMenuItem(value: 'Tidak Ada', child: Text('Tidak Ada', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: 'Pernah Mendampingi', child: Text('Pernah Mendampingi', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: 'Penyintas TBC', child: Text('Saya adalah penyintas TBC', overflow: TextOverflow.ellipsis)),
                     ],
+                    selectedItemBuilder: (BuildContext context) {
+                      return const [
+                        Text('Tidak Ada', overflow: TextOverflow.ellipsis),
+                        Text('Pernah Mendampingi', overflow: TextOverflow.ellipsis),
+                        Text('Saya adalah penyintas TBC', overflow: TextOverflow.ellipsis),
+                      ];
+                    },
                     onChanged: (v) => setState(() => _pengalamanTb = v!),
                   ),
                   const SizedBox(height: 16),
                   _buildLabel('Ketersediaan Waktu'),
                   DropdownButtonFormField<String>(
                     value: _ketersediaan,
-                    decoration: const InputDecoration(),
+                    isExpanded: true,
+                    decoration: const InputDecoration(contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 12)),
                     items: const [
-                      DropdownMenuItem(value: 'Part-time', child: Text('Part-time (Beberapa jam per minggu)')),
-                      DropdownMenuItem(value: 'Full-time', child: Text('Full-time (Aktif setiap hari)')),
-                      DropdownMenuItem(value: 'Kondisional', child: Text('Kondisional (Tergantung penugasan)')),
+                      DropdownMenuItem(value: 'Part-time', child: Text('Part-time (Beberapa jam per minggu)', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: 'Full-time', child: Text('Full-time (Aktif setiap hari)', overflow: TextOverflow.ellipsis)),
+                      DropdownMenuItem(value: 'Kondisional', child: Text('Kondisional (Tergantung penugasan)', overflow: TextOverflow.ellipsis)),
                     ],
+                    selectedItemBuilder: (BuildContext context) {
+                      return const [
+                        Text('Part-time (Beberapa jam per minggu)', overflow: TextOverflow.ellipsis),
+                        Text('Full-time (Aktif setiap hari)', overflow: TextOverflow.ellipsis),
+                        Text('Kondisional (Tergantung penugasan)', overflow: TextOverflow.ellipsis),
+                      ];
+                    },
                     onChanged: (v) => setState(() => _ketersediaan = v!),
                   ),
                 ],

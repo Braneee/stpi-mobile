@@ -10,6 +10,11 @@ import '../features/kegiatan/presentation/kegiatan_detail_screen.dart';
 import '../features/screening/presentation/screening_form_screen.dart';
 import '../features/screening/presentation/screening_result_screen.dart';
 import '../features/kader/presentation/rekap_sosialisasi_screen.dart';
+import '../features/profile/presentation/edit_profile_screen.dart';
+import '../features/profile/presentation/change_password_screen.dart';
+import '../features/profile/presentation/help_faq_screen.dart';
+import '../features/kegiatan/presentation/create_event_screen.dart';
+import '../features/kegiatan/presentation/documents_screen.dart';
 
 class AppRoutes {
   static final GoRouter router = GoRouter(
@@ -75,6 +80,26 @@ class AppRoutes {
           final kegiatanId = state.pathParameters['kegiatanId'] ?? '';
           return RekapSosialisasiScreen(kegiatanId: kegiatanId);
         },
+      ),
+      GoRoute(
+        path: '/edit-profile',
+        builder: (context, state) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: '/change-password',
+        builder: (context, state) => const ChangePasswordScreen(),
+      ),
+      GoRoute(
+        path: '/help-faq',
+        builder: (context, state) => const HelpFaqScreen(),
+      ),
+      GoRoute(
+        path: '/create-event',
+        builder: (context, state) => const CreateEventScreen(),
+      ),
+      GoRoute(
+        path: '/documents',
+        builder: (context, state) => const DocumentsScreen(),
       ),
     ],
   );

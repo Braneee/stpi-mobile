@@ -95,8 +95,16 @@ class _KegiatanViewState extends ConsumerState<KegiatanView> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Jadwal Kegiatan Sosial'),
+        title: const Text('Jadwal Kegiatan'),
         actions: [
+          TextButton.icon(
+            onPressed: () => context.push('/create-event').then((_) => _fetchKegiatan()),
+            icon: const Icon(Icons.add, color: AppColors.primary, size: 18),
+            label: const Text(
+              'Usulkan',
+              style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: _fetchKegiatan,

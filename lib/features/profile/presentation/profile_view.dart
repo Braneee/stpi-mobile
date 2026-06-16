@@ -32,7 +32,7 @@ class _ProfileViewState extends ConsumerState<ProfileView> {
       // 1. Fetch from kaders table
       final response = await supabase.client
           .from('kaders')
-          .select('nama, nik, hp, email, kab_kota, status')
+          .select('id, nama, nik, hp, email, kab_kota, status')
           .eq('user_id', userId)
           .maybeSingle();
 
@@ -42,10 +42,11 @@ class _ProfileViewState extends ConsumerState<ProfileView> {
         });
         
         // 2. Fetch total screenings for this user
+        final kaderId = response['id'];
         final screeningCount = await supabase.client
             .from('screening_sessions')
             .select('id')
-            .eq('kader_id', userId); // For simple demo we count sessions or results
+            .eq('kader_id', kaderId);
             
         setState(() {
           _totalScreenings = (screeningCount as List?)?.length ?? 0;
@@ -208,21 +209,19 @@ class _ProfileViewState extends ConsumerState<ProfileView> {
       child: Column(
         children: [
           _buildMenuItem(Icons.edit_outlined, 'Edit Profil', () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Fitur edit profil segera hadir.')),
-            );
+            context.push('/edit-profile').then((_) => _fetchProfileData());
           }),
           const Divider(height: 1, indent: 56),
           _buildMenuItem(Icons.lock_outline, 'Ubah Password', () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Fitur ubah password segera hadir.')),
-            );
+            context.push('/change-password');
           }),
           const Divider(height: 1, indent: 56),
           _buildMenuItem(Icons.help_outline, 'Bantuan & FAQ', () {
-             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Halaman bantuan segera hadir.')),
-            );
+            context.push('/help-faq');
+          }),
+          const Divider(height: 1, indent: 56),
+          _buildMenuItem(Icons.description_outlined, 'Dokumen Laporan', () {
+            context.push('/documents');
           }),
           const Divider(height: 1, indent: 56),
           _buildMenuItem(

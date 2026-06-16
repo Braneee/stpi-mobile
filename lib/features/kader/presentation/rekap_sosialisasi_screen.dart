@@ -146,10 +146,18 @@ class _RekapSosialisasiScreenState extends ConsumerState<RekapSosialisasiScreen>
               _buildLabel('Status Pelaksanaan'),
               DropdownButtonFormField<String>(
                 value: _status,
+                isExpanded: true,
+                decoration: const InputDecoration(contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 12)),
                 items: const [
-                  DropdownMenuItem(value: 'selesai', child: Text('Selesai Dilaksanakan')),
-                  DropdownMenuItem(value: 'dibatalkan', child: Text('Dibatalkan / Ditunda')),
+                  DropdownMenuItem(value: 'selesai', child: Text('Selesai Dilaksanakan', overflow: TextOverflow.ellipsis)),
+                  DropdownMenuItem(value: 'dibatalkan', child: Text('Dibatalkan / Ditunda', overflow: TextOverflow.ellipsis)),
                 ],
+                selectedItemBuilder: (BuildContext context) {
+                  return const [
+                    Text('Selesai Dilaksanakan', overflow: TextOverflow.ellipsis),
+                    Text('Dibatalkan / Ditunda', overflow: TextOverflow.ellipsis),
+                  ];
+                },
                 onChanged: (v) => setState(() => _status = v!),
               ),
               const SizedBox(height: 20),
